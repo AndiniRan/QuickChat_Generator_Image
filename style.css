@@ -1,0 +1,89 @@
+body {
+    background: #ffe7f0;
+    font-family: 'Comic Sans MS', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.container {
+    background: #ffe4f0;
+    border: 3px dashed #ffb6c1;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+    width: 90%;
+    max-width: 450px;
+}
+
+h1 {
+    text-align: center;
+    color: #ec4899;
+    margin-bottom: 1rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+input[type="text"], textarea, input[type="file"] {
+    padding: 0.6rem;
+    border-radius: 12px;
+    border: 2px solid #f9a8d4;
+}
+
+button {
+    background: #ec4899;
+    color: white;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #db2777;
+}
+
+.profile-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.color-preview {
+    width: 25px;
+    height: 25px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+}
+
+select {
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid #ffb6c1;
+    font-size: 14px;
+    background: #fffafc;
+    color: #333;
+}
+
+.result {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.result img {
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 20px;
+    display: block;
+}

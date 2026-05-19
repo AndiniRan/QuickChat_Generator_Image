@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>QuickChat Generator Image</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .profile-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .profile-row label,
+        .profile-row select,
+        .profile-row input[type="file"] {
+            flex: 1;
+            min-width: 120px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>QuickChat Generator Image</h1>
+        <form id="chatForm" method="POST" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Nama (opsional)">
+            <input type="text" name="text" placeholder="Isi pesan" required>
+
+            <label>Warna Latar:
+                <input type="color" name="bgColor" value="#ffe4f0" class="color-preview">
+            </label>
+            <label>Warna Gelembung:
+                <input type="color" name="bubbleColor" value="#ffb6c1" class="color-preview">
+            </label>
+            <label>Warna Nama:
+                <input type="color" name="nameColor" value="#ff1493" class="color-preview">
+            </label>
+
+            <label>Upload Background:
+                <input type="file" name="background" accept="image/*">
+            </label>
+
+            <div class="profile-row">
+                <label for="profileChoice">Pilih Profil:</label>
+                <select name="profileChoice" id="profileChoice">
+                    <option value="light">Versi Terang</option>
+                    <option value="dark">Versi Gelap</option>
+                    <option value="custom">Upload Sendiri</option>
+                </select>
+
+                <input type="file" name="profile" accept="image/*">
+            </div>
+
+            <button type="submit">Generate</button>
+        </form>
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('chatForm');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const response = await fetch('generate.php', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+            if (result.success) {
+                document.getElementById('result').innerHTML = `<img src="${result.image_url}" alt="Hasil Chat">`;
+            } else {
+                alert(result.message || 'Gagal generate chat.');
+            }
+        });
+    </script>
+</body>
+</html>
